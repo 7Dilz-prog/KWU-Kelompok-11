@@ -1,0 +1,12 @@
+{
+  "name": "setorpoin",
+  "version": "1.0.0",
+  "description": "SetorPoin — Ekosistem Setor Sampah Kering Kampus dengan SQLite & Role-Based Access Control",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "engines": {
+    "node": ">=22.5.0"
+  }
+}

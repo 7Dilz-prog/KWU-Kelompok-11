@@ -1,0 +1,1047 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SetorPoin — Ekosistem Setor Sampah Kering Kampus</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <!-- =========================================================
+       LOGIN VIEW (Simulasi Masuk Mahasiswa / Petugas Pos)
+       ========================================================= -->
+  <div id="login-screen" class="login-screen">
+    <div class="login-shell">
+      <section class="login-intro" aria-label="Tentang SetorPoin">
+        <div class="brand-lockup brand-lockup--lg">
+          <svg class="brand-mark" viewBox="0 0 40 40" width="40" height="40" fill="none" aria-hidden="true">
+            <circle cx="20" cy="20" r="18" fill="#1B4332" fill-opacity="0.06"/>
+            <path d="M11.2 16.5A9.5 9.5 0 0 1 27.6 14.2" stroke="#1B4332" stroke-width="2.5" stroke-linecap="round"/>
+            <path d="M24.2 14.8L28.2 14.8L28.2 10.8" stroke="#1B4332" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+            <path d="M28.8 23.5A9.5 9.5 0 0 1 12.4 25.8" stroke="#D97706" stroke-width="2.5" stroke-linecap="round"/>
+            <path d="M15.8 25.2L11.8 25.2L11.8 29.2" stroke="#D97706" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+            <circle cx="20" cy="20" r="3" fill="#2D6A4F"/>
+          </svg>
+          <span class="brand-wordmark"><strong>Setor</strong><span>Poin</span></span>
+        </div>
+
+        <h1 class="login-headline">Tukar sampah kering kos jadi makan siang di kantin kampus.</h1>
+        <p class="login-lead">
+          Cukup pilah kardus, kertas HVS, dan botol plastik. Setor di pos timbang kampus tanpa antre jauh, poin langsung masuk dan bisa dipakai di kantin, fotokopi, atau e-wallet.
+        </p>
+
+        <div class="login-rates" aria-label="Tarif poin harian">
+          <div class="login-rate-item">
+            <span class="login-rate-name">Botol Plastik PET</span>
+            <strong class="tabular">2.000 poin/kg</strong>
+          </div>
+          <div class="login-rate-item">
+            <span class="login-rate-name">Kertas HVS Bekas</span>
+            <strong class="tabular">1.800 poin/kg</strong>
+          </div>
+          <div class="login-rate-item">
+            <span class="login-rate-name">Kardus Kering</span>
+            <strong class="tabular">1.500 poin/kg</strong>
+          </div>
+        </div>
+
+        <div class="login-points-strip">
+          <div class="login-point-item">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+            <span>3 Titik Drop Point di Area Kampus</span>
+          </div>
+          <div class="login-point-item">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M7 10h10M7 14h6"/></svg>
+            <span>1 Poin = Rp1 di Merchant Kampus &amp; E-Wallet</span>
+          </div>
+        </div>
+      </section>
+
+      <section class="login-card" aria-label="Form masuk dan daftar akun">
+        <div class="login-card-header">
+          <h2 id="auth-card-title">Masuk ke SetorPoin</h2>
+          <p id="auth-card-subtitle">Masuk menggunakan akun Mahasiswa atau Admin yang terdaftar.</p>
+        </div>
+
+        <!-- Auth Mode Tabs: Masuk vs Daftar -->
+        <div class="segmented-control auth-mode-tabs" role="tablist" aria-label="Pilih masuk atau daftar">
+          <button type="button" class="segmented-btn is-active" id="auth-tab-login" data-auth-tab="login" role="tab" aria-selected="true">Masuk</button>
+          <button type="button" class="segmented-btn" id="auth-tab-register" data-auth-tab="register" role="tab" aria-selected="false">Daftar Mahasiswa</button>
+        </div>
+
+        <!-- FORM 1: LOGIN (Mahasiswa / Admin) -->
+        <form id="login-form" class="stack-form" novalidate>
+          <div class="field-group">
+            <label for="login-identifier">Email Kampus atau Nomor WhatsApp</label>
+            <input
+              type="text"
+              id="login-identifier"
+              name="identifier"
+              placeholder="nama@mahasiswa.ac.id / 0812..."
+              autocomplete="username"
+              required
+            >
+          </div>
+
+          <div class="field-group">
+            <label for="login-password">Password</label>
+            <input
+              type="password"
+              id="login-password"
+              name="password"
+              placeholder="Masukkan password Anda"
+              autocomplete="current-password"
+              required
+            >
+          </div>
+
+          <div class="form-alert-error is-hidden" id="login-form-error" role="alert"></div>
+
+          <button type="submit" class="btn btn-primary btn-lg btn-block" id="btn-login-submit">
+            Masuk
+          </button>
+        </form>
+
+        <!-- FORM 2: REGISTER (Khusus Mahasiswa) -->
+        <form id="register-form" class="stack-form is-hidden" novalidate>
+          <div class="segmented-control" role="tablist" aria-label="Metode pendaftaran">
+            <button type="button" class="segmented-btn is-active" id="reg-method-email" data-reg-method="email" role="tab" aria-selected="true">Email Kampus</button>
+            <button type="button" class="segmented-btn" id="reg-method-wa" data-reg-method="wa" role="tab" aria-selected="false">Nomor WhatsApp</button>
+          </div>
+
+          <div class="field-group">
+            <label for="reg-identifier" id="reg-identifier-label">Email Kampus</label>
+            <input
+              type="text"
+              id="reg-identifier"
+              name="identifier"
+              placeholder="nama@mahasiswa.ac.id"
+              autocomplete="username"
+              required
+            >
+          </div>
+
+          <div class="field-row">
+            <div class="field-group">
+              <label for="reg-name">Nama Lengkap</label>
+              <input
+                type="text"
+                id="reg-name"
+                name="name"
+                placeholder="Nama lengkap Anda"
+                required
+              >
+            </div>
+            <div class="field-group">
+              <label for="reg-faculty">Fakultas</label>
+              <select id="reg-faculty" name="faculty">
+                <option value="feb" selected>FEB</option>
+                <option value="teknik">Teknik</option>
+                <option value="hukum">Hukum</option>
+                <option value="fikom">Ilmu Komunikasi</option>
+                <option value="fasilkom">Ilmu Komputer</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="field-group">
+            <label for="reg-password">Buat Password</label>
+            <input
+              type="password"
+              id="reg-password"
+              name="password"
+              placeholder="Minimal 6 karakter"
+              autocomplete="new-password"
+              required
+            >
+          </div>
+
+          <div class="form-alert-error is-hidden" id="reg-form-error" role="alert"></div>
+
+          <button type="submit" class="btn btn-primary btn-lg btn-block" id="btn-register-submit">
+            Daftar sebagai Mahasiswa
+          </button>
+        </form>
+
+        <div class="demo-accounts-box" aria-label="Akun uji coba bawaan">
+          <div class="demo-accounts-title">Akun Demo Bawaan (SQLite)</div>
+          <div class="demo-account-row">
+            <span><strong>Mahasiswa:</strong> nadia.putri@mahasiswa.ac.id</span>
+            <code>mahasiswa123</code>
+          </div>
+          <div class="demo-account-row">
+            <span><strong>Admin Pos:</strong> admin@setorpoin.ac.id</span>
+            <code>admin123</code>
+          </div>
+        </div>
+
+        <p class="login-footnote">
+          Terhubung ke database SQLite lokal — role Admin dan Mahasiswa diverifikasi di server.
+        </p>
+      </section>
+    </div>
+  </div>
+
+  <!-- =========================================================
+       MAIN APPLICATION SHELL (Post-Login)
+       ========================================================= -->
+  <div id="app-shell" class="app-shell is-hidden">
+    <!-- Top Header Bar -->
+    <header class="topbar">
+      <div class="topbar-inner">
+        <a href="#beranda" class="brand-lockup" id="brand-home-link" aria-label="SetorPoin Beranda">
+          <svg class="brand-mark" viewBox="0 0 40 40" width="32" height="32" fill="none" aria-hidden="true">
+            <circle cx="20" cy="20" r="18" fill="#1B4332" fill-opacity="0.06"/>
+            <path d="M11.2 16.5A9.5 9.5 0 0 1 27.6 14.2" stroke="#1B4332" stroke-width="2.6" stroke-linecap="round"/>
+            <path d="M24.2 14.8L28.2 14.8L28.2 10.8" stroke="#1B4332" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+            <path d="M28.8 23.5A9.5 9.5 0 0 1 12.4 25.8" stroke="#D97706" stroke-width="2.6" stroke-linecap="round"/>
+            <path d="M15.8 25.2L11.8 25.2L11.8 29.2" stroke="#D97706" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+            <circle cx="20" cy="20" r="3" fill="#2D6A4F"/>
+          </svg>
+          <span class="brand-wordmark"><strong>Setor</strong><span>Poin</span></span>
+        </a>
+
+        <!-- Mode Switcher: Hanya tampil untuk role Admin agar bisa memantau tampilan Mahasiswa -->
+        <div class="mode-switcher is-hidden" id="mode-switcher" role="group" aria-label="Ganti mode tampilan">
+          <button type="button" class="mode-btn is-active" id="switch-mode-student" data-mode="student">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+            <span>Mode Mahasiswa</span>
+          </button>
+          <button type="button" class="mode-btn" id="switch-mode-admin" data-mode="admin">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v18"/><path d="M5 8h14"/><path d="M3 14h4l-2-6-2 6z"/><path d="M17 14h4l-2-6-2 6z"/></svg>
+            <span>Mode Admin / Pos<span class="hide-xs"> Timbang</span></span>
+          </button>
+        </div>
+
+        <div class="topbar-user">
+          <div class="user-badge" id="topbar-user-badge">
+            <span class="user-avatar" id="topbar-avatar">NP</span>
+            <div class="user-meta">
+              <strong id="topbar-user-name">Nadia Putri</strong>
+              <span id="topbar-user-sub">FEB · SP-2026-0842</span>
+            </div>
+          </div>
+          <button type="button" class="btn-icon-text" id="btn-logout" title="Keluar ke halaman login">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg>
+            <span class="hide-sm">Keluar</span>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <!-- Main Workspace Layout -->
+    <div class="workspace-frame" id="workspace-frame">
+      <!-- Left Sidebar Navigation (Student Mode on Desktop) -->
+      <aside class="sidebar" id="student-sidebar" aria-label="Navigasi Mahasiswa">
+        <nav class="side-nav">
+          <button type="button" class="nav-item is-active" data-tab="beranda">
+            <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 9.5L12 3l9 6.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1V9.5z"/></svg>
+            <span>Beranda</span>
+          </button>
+          <button type="button" class="nav-item" data-tab="setor">
+            <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/><polyline points="3.27 6.96 12 12.01 20.73 6.96"/><line x1="12" y1="22.08" x2="12" y2="12"/></svg>
+            <span>Setor Sampah</span>
+          </button>
+          <button type="button" class="nav-item" data-tab="tukar">
+            <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 12v8a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2v-8"/><rect x="2" y="7" width="20" height="5" rx="1"/><line x1="12" y1="22" x2="12" y2="7"/><path d="M12 7H7.5a2.5 2.5 0 0 1 0-5C11 2 12 7 12 7z"/><path d="M12 7h4.5a2.5 2.5 0 0 0 0-5C13 2 12 7 12 7z"/></svg>
+            <span>Tukar Poin</span>
+            <span class="nav-pill" id="nav-voucher-count">0</span>
+          </button>
+          <button type="button" class="nav-item" data-tab="panduan">
+            <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>
+            <span>Panduan Pilah</span>
+          </button>
+          <button type="button" class="nav-item" data-tab="misi">
+            <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6"/><path d="M18 9h1.5a2.5 2.5 0 0 0 0-5H18"/><path d="M4 22h16"/><path d="M10 14.66V17c0 .55-.47.98-.97 1.21C7.85 18.75 7 20.24 7 22"/><path d="M14 14.66V17c0 .55.47.98.97 1.21C16.15 18.75 17 20.24 17 22"/><path d="M18 2H6v7a6 6 0 0 0 12 0V2Z"/></svg>
+            <span>Misi &amp; Klasemen</span>
+            <span class="nav-dot is-hidden" id="nav-mission-dot" aria-label="Ada bonus siap diklaim"></span>
+          </button>
+        </nav>
+
+        <div class="sidebar-quick-box">
+          <div class="sidebar-quick-head">
+            <span>Demo Cepat Investor</span>
+          </div>
+          <p>Uji alur timbang langsung dari pos kampus tanpa pindah tab.</p>
+          <button type="button" class="btn btn-amber btn-sm btn-block" data-action="simulate-demo">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
+            Simulasi 2 kg Kardus
+          </button>
+        </div>
+      </aside>
+
+      <!-- Main Content Container -->
+      <main class="main-content" id="main-content">
+
+        <!-- =====================================================
+             STUDENT MODE VIEWS
+             ===================================================== -->
+        <div id="student-views">
+
+          <!-- TAB 1: BERANDA -->
+          <section class="view-panel is-active" id="view-beranda" aria-labelledby="heading-beranda">
+            <div class="view-header">
+              <div>
+                <h1 id="heading-beranda">Halo, <span id="greeting-name">Nadia</span></h1>
+                <p class="view-subtitle">Pantau saldo poin, buka QR setor, dan cek tarif sampah hari ini.</p>
+              </div>
+              <div class="view-header-actions">
+                <button type="button" class="btn btn-outline" data-action="open-qr">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/><path d="M14 14h3v3h-3z"/><path d="M19 14h2v2"/><path d="M14 19h2v2"/><path d="M19 19h2v2"/></svg>
+                  Buka QR Saya
+                </button>
+                <button type="button" class="btn btn-primary" data-goto-tab="setor">
+                  Jadwalkan Setor
+                </button>
+              </div>
+            </div>
+
+            <!-- Hero Grid: Balance Banner + QR Pass -->
+            <div class="dashboard-hero-grid">
+              <!-- Primary Balance Surface -->
+              <article class="balance-panel">
+                <div class="balance-top">
+                  <span class="balance-label">Saldo SetorPoin Aktif</span>
+                  <span class="streak-pill" id="streak-badge">
+                    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2c.5 4-3 6-3 10a5 5 0 0 0 10 0c0-3-1.8-5.5-3.2-7-.2 1.8-1.3 2.8-2.3 3.1.4-2.1-.2-4.4-1.5-6.1z"/></svg>
+                    <span id="streak-text">3 Minggu Beruntun</span>
+                  </span>
+                </div>
+
+                <div class="balance-figure-row">
+                  <div class="balance-points tabular" id="balance-points">2.500</div>
+                  <span class="balance-unit">poin</span>
+                </div>
+
+                <div class="balance-equiv">
+                  <span>Estimasi nilai tukar: <strong class="tabular" id="balance-rupiah">Rp2.500</strong></span>
+                  <span class="sep-dot" aria-hidden="true">·</span>
+                  <span>Total setor: <strong class="tabular" id="user-total-kg">3,0 kg</strong></span>
+                </div>
+
+                <div class="balance-actions">
+                  <button type="button" class="btn btn-amber" data-goto-tab="tukar">
+                    Tukar ke Voucher
+                  </button>
+                  <button type="button" class="btn btn-forest-ghost" data-action="simulate-demo">
+                    Simulasi Timbang 2 kg Kardus (Demo)
+                  </button>
+                </div>
+              </article>
+
+              <!-- Personal QR Card -->
+              <article class="qr-pass-card">
+                <div class="qr-pass-head">
+                  <div>
+                    <h2>Kartu QR Pribadi</h2>
+                    <p>Tunjukkan ke petugas pos saat menimbang.</p>
+                  </div>
+                  <span class="id-chip tabular" id="qr-card-student-id">SP-2026-0842</span>
+                </div>
+
+                <button type="button" class="qr-preview-trigger" data-action="open-qr" aria-label="Perbesar QR Code Pribadi">
+                  <div class="qr-thumb" id="dashboard-qr-thumb"></div>
+                  <div class="qr-trigger-meta">
+                    <strong id="qr-card-student-name">Nadia Putri</strong>
+                    <span id="qr-card-student-faculty">Fakultas Ekonomi &amp; Bisnis</span>
+                    <span class="qr-enlarge-hint">
+                      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="15 3 21 3 21 9"/><polyline points="9 21 3 21 3 15"/><line x1="21" y1="3" x2="14" y2="10"/><line x1="3" y1="21" x2="10" y2="14"/></svg>
+                      Klik untuk perbesar QR
+                    </span>
+                  </div>
+                </button>
+              </article>
+            </div>
+
+            <!-- Second Row: Daily Rates + Recent Activity -->
+            <div class="dashboard-split-grid">
+              <!-- Widget Harga Poin Harian -->
+              <section class="panel" aria-labelledby="heading-rates">
+                <div class="panel-header">
+                  <div>
+                    <h2 id="heading-rates">Harga Poin Harian</h2>
+                    <p class="panel-sub">Berlaku di seluruh pos timbang kampus hari ini</p>
+                  </div>
+                  <span class="status-tag status-tag--green">Aktif</span>
+                </div>
+
+                <div class="rate-list" id="daily-rates-list">
+                  <!-- Populated by app.js -->
+                </div>
+
+                <div class="panel-footer-note">
+                  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg>
+                  <span>1 Poin bernilai setara Rp1 untuk voucher kantin, fotokopi, maupun e-wallet.</span>
+                </div>
+              </section>
+
+              <!-- Recent Transactions & Active Schedules -->
+              <section class="panel" aria-labelledby="heading-activity">
+                <div class="panel-header">
+                  <div>
+                    <h2 id="heading-activity">Aktivitas Terakhir</h2>
+                    <p class="panel-sub">Riwayat setor sampah dan penukaran poin</p>
+                  </div>
+                  <button type="button" class="link-btn" data-goto-tab="misi">Lihat Misi</button>
+                </div>
+
+                <div class="activity-list" id="recent-activity-list">
+                  <!-- Populated by app.js -->
+                </div>
+              </section>
+            </div>
+          </section>
+
+          <!-- TAB 2: SETOR SAMPAH -->
+          <section class="view-panel" id="view-setor" aria-labelledby="heading-setor">
+            <div class="view-header">
+              <div>
+                <h1 id="heading-setor">Setor Sampah Kering</h1>
+                <p class="view-subtitle">Pilih jenis sampah dan drop point kampus terdekat agar proses timbang lebih cepat.</p>
+              </div>
+              <button type="button" class="btn btn-outline" data-action="open-qr">
+                Tunjukkan QR di Pos
+              </button>
+            </div>
+
+            <!-- Instant Weighing Simulator Strip -->
+            <div class="sim-banner">
+              <div class="sim-banner-copy">
+                <div class="sim-icon-box" aria-hidden="true">
+                  <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v18"/><path d="M5 8h14"/><path d="M3 14h4l-2-6-2 6z"/><path d="M17 14h4l-2-6-2 6z"/></svg>
+                </div>
+                <div>
+                  <h2>Simulasi Cepat di Pos Timbang</h2>
+                  <p>Uji bagaimana petugas menimbang 2 kg kardus kering dan mengirimkan +3.000 poin otomatis ke akun Anda.</p>
+                </div>
+              </div>
+              <button type="button" class="btn btn-amber" data-action="simulate-demo">
+                Simulasi Timbang 2 kg Kardus (Demo)
+              </button>
+            </div>
+
+            <div class="two-col-layout">
+              <!-- Form Setor Terjadwal -->
+              <section class="panel" aria-labelledby="heading-form-setor">
+                <div class="panel-header">
+                  <div>
+                    <h2 id="heading-form-setor">Buat Jadwal Setor</h2>
+                    <p class="panel-sub">Petugas pos akan memverifikasi berat aktual saat Anda datang.</p>
+                  </div>
+                </div>
+
+                <form id="deposit-form" class="stack-form" novalidate>
+                  <div class="field-group">
+                    <label>Jenis Sampah Kering</label>
+                    <div class="category-picker" id="deposit-category-picker" role="radiogroup" aria-label="Pilih jenis sampah">
+                      <label class="cat-option">
+                        <input type="radio" name="wasteType" value="kardus" checked>
+                        <span class="cat-option-body">
+                          <strong>Kardus</strong>
+                          <span class="tabular">1.500 poin/kg</span>
+                        </span>
+                      </label>
+                      <label class="cat-option">
+                        <input type="radio" name="wasteType" value="plastik">
+                        <span class="cat-option-body">
+                          <strong>Botol Plastik PET</strong>
+                          <span class="tabular">2.000 poin/kg</span>
+                        </span>
+                      </label>
+                      <label class="cat-option">
+                        <input type="radio" name="wasteType" value="kertas">
+                        <span class="cat-option-body">
+                          <strong>Kertas HVS Bekas</strong>
+                          <span class="tabular">1.800 poin/kg</span>
+                        </span>
+                      </label>
+                    </div>
+                  </div>
+
+                  <div class="field-group">
+                    <label for="deposit-weight">Perkiraan Berat (kg)</label>
+                    <div class="weight-input-wrap">
+                      <input type="number" id="deposit-weight" name="weight" min="0.2" max="50" step="0.1" value="2.0" required>
+                      <span class="input-unit">kg</span>
+                    </div>
+                    <div class="quick-chips" aria-label="Pilihan berat cepat">
+                      <button type="button" class="chip-btn" data-set-weight="0.5">0,5 kg</button>
+                      <button type="button" class="chip-btn" data-set-weight="1.0">1 kg</button>
+                      <button type="button" class="chip-btn is-selected" data-set-weight="2.0">2 kg</button>
+                      <button type="button" class="chip-btn" data-set-weight="3.5">3,5 kg</button>
+                    </div>
+                    <span class="field-error" id="deposit-weight-error" role="alert"></span>
+                  </div>
+
+                  <div class="field-row">
+                    <div class="field-group">
+                      <label for="deposit-point">Titik Drop Point Kampus</label>
+                      <select id="deposit-point" name="dropPoint" required>
+                        <option value="Pos Kantin Utama">Pos Kantin Utama (09.00–16.00)</option>
+                        <option value="Pos Fotokopi FEB">Pos Fotokopi FEB (08.30–16.30)</option>
+                        <option value="Pos Fakultas Teknik">Pos Fakultas Teknik (09.00–15.30)</option>
+                      </select>
+                    </div>
+                    <div class="field-group">
+                      <label for="deposit-schedule">Jadwal Setor</label>
+                      <select id="deposit-schedule" name="schedule" required>
+                        <option value="Hari ini, 14.00–16.00 WIB">Hari ini, 14.00–16.00 WIB</option>
+                        <option value="Besok, 09.00–11.00 WIB">Besok, 09.00–11.00 WIB</option>
+                        <option value="Besok, 13.00–15.00 WIB">Besok, 13.00–15.00 WIB</option>
+                        <option value="Jumat, 09.00–11.30 WIB">Jumat, 09.00–11.30 WIB</option>
+                      </select>
+                    </div>
+                  </div>
+
+                  <div class="estimate-strip">
+                    <div>
+                      <span class="estimate-label">Estimasi poin diterima</span>
+                      <span class="estimate-sub" id="deposit-estimate-formula">2,0 kg × 1.500 poin/kg</span>
+                    </div>
+                    <strong class="estimate-value tabular" id="deposit-estimate-points">+3.000 poin</strong>
+                  </div>
+
+                  <div class="form-actions">
+                    <button type="submit" class="btn btn-primary btn-lg">Simpan Jadwal Setor</button>
+                    <button type="button" class="btn btn-outline btn-lg" id="btn-deposit-instant">Timbang Sekarang</button>
+                  </div>
+                </form>
+              </section>
+
+              <!-- Active Scheduled Drop-offs -->
+              <section class="panel" aria-labelledby="heading-schedules">
+                <div class="panel-header">
+                  <div>
+                    <h2 id="heading-schedules">Jadwal Setor Aktif</h2>
+                    <p class="panel-sub">Tunjukkan kode jadwal atau QR saat tiba di pos</p>
+                  </div>
+                </div>
+                <div id="scheduled-deposits-list" class="schedule-list">
+                  <!-- Populated by app.js -->
+                </div>
+              </section>
+            </div>
+          </section>
+
+          <!-- TAB 3: TUKAR POIN -->
+          <section class="view-panel" id="view-tukar" aria-labelledby="heading-tukar">
+            <div class="view-header">
+              <div>
+                <h1 id="heading-tukar">Tukar Poin ke Reward</h1>
+                <p class="view-subtitle">Pakai poin Anda di kantin kampus, mitra fotokopi, atau cairkan ke e-wallet.</p>
+              </div>
+              <div class="inline-balance-pill">
+                <span>Saldo Anda</span>
+                <strong class="tabular" id="redeem-balance-display">2.500 poin</strong>
+              </div>
+            </div>
+
+            <!-- Category Filter -->
+            <div class="filter-bar" role="tablist" aria-label="Filter kategori merchant">
+              <button type="button" class="filter-btn is-active" data-reward-cat="all" role="tab" aria-selected="true">Semua</button>
+              <button type="button" class="filter-btn" data-reward-cat="kantin" role="tab" aria-selected="false">Kantin Kampus</button>
+              <button type="button" class="filter-btn" data-reward-cat="fotokopi" role="tab" aria-selected="false">Fotokopi &amp; Print</button>
+              <button type="button" class="filter-btn" data-reward-cat="ewallet" role="tab" aria-selected="false">E-Wallet</button>
+            </div>
+
+            <!-- Catalog Grid -->
+            <div class="catalog-grid" id="rewards-catalog">
+              <!-- Populated by app.js -->
+            </div>
+
+            <!-- Redeemed Vouchers History -->
+            <section class="panel panel-spaced" aria-labelledby="heading-my-vouchers">
+              <div class="panel-header">
+                <div>
+                  <h2 id="heading-my-vouchers">Voucher Digital Saya</h2>
+                  <p class="panel-sub">Klik voucher untuk menampilkan kode ke kasir merchant</p>
+                </div>
+              </div>
+              <div id="my-vouchers-list" class="vouchers-list">
+                <!-- Populated by app.js -->
+              </div>
+            </section>
+          </section>
+
+          <!-- TAB 4: PANDUAN MEMILAH -->
+          <section class="view-panel" id="view-panduan" aria-labelledby="heading-panduan">
+            <div class="view-header">
+              <div>
+                <h1 id="heading-panduan">Panduan Pilah Cepat</h1>
+                <p class="view-subtitle">Pastikan sampah dalam kondisi kering dan bersih agar langsung lolos timbang di pos.</p>
+              </div>
+              <button type="button" class="btn btn-primary" data-goto-tab="setor">Mulai Setor Sampah</button>
+            </div>
+
+            <div class="guide-grid">
+              <!-- DITERIMA -->
+              <article class="guide-col guide-col--accepted">
+                <div class="guide-col-header">
+                  <span class="guide-badge guide-badge--yes" aria-hidden="true">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+                  </span>
+                  <div>
+                    <h2>Diterima di Pos Timbang</h2>
+                    <p>Bernilai poin langsung sesuai berat aktual</p>
+                  </div>
+                </div>
+                <ul class="guide-list">
+                  <li>
+                    <svg class="guide-icon-yes" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
+                    <div>
+                      <strong>Kardus kering &amp; dilipat</strong>
+                      <span>Dus paket online, dus mi instan, karton tebal tanpa noda minyak.</span>
+                    </div>
+                  </li>
+                  <li>
+                    <svg class="guide-icon-yes" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
+                    <div>
+                      <strong>Kertas HVS &amp; buku bekas</strong>
+                      <span>Print tugas lama, fotokopi materi kuliah, modul atau buku catatan tanpa jilid kawat besar.</span>
+                    </div>
+                  </li>
+                  <li>
+                    <svg class="guide-icon-yes" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
+                    <div>
+                      <strong>Botol plastik kosong tanpa sisa air</strong>
+                      <span>Botol air mineral &amp; minuman teh (kode PET 1). Boleh diremukkan supaya hemat tempat.</span>
+                    </div>
+                  </li>
+                  <li>
+                    <svg class="guide-icon-yes" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
+                    <div>
+                      <strong>Koran, majalah &amp; brosur kering</strong>
+                      <span>Diikat rapi atau dimasukkan ke kantong terpisah agar mudah ditimbang.</span>
+                    </div>
+                  </li>
+                </ul>
+              </article>
+
+              <!-- TIDAK DITERIMA -->
+              <article class="guide-col guide-col--rejected">
+                <div class="guide-col-header">
+                  <span class="guide-badge guide-badge--no" aria-hidden="true">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+                  </span>
+                  <div>
+                    <h2>Tidak Diterima</h2>
+                    <p>Buang ke tempat sampah residu atau organik kampus</p>
+                  </div>
+                </div>
+                <ul class="guide-list">
+                  <li>
+                    <svg class="guide-icon-no" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+                    <div>
+                      <strong>Styrofoam berminyak</strong>
+                      <span>Wadah nasi bungkus, boks makanan berminyak, atau gelas busa kotor.</span>
+                    </div>
+                  </li>
+                  <li>
+                    <svg class="guide-icon-no" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+                    <div>
+                      <strong>Sisa makanan basah &amp; organik</strong>
+                      <span>Nasi sisa, kulit buah, ampas kopi/teh yang memicu bau di pos.</span>
+                    </div>
+                  </li>
+                  <li>
+                    <svg class="guide-icon-no" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+                    <div>
+                      <strong>Popok, tisu bekas &amp; masker</strong>
+                      <span>Sampah higienis dan kertas tisu basah tidak dapat didaur ulang pengepul.</span>
+                    </div>
+                  </li>
+                  <li>
+                    <svg class="guide-icon-no" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+                    <div>
+                      <strong>Kaca pecah &amp; benda tajam</strong>
+                      <span>Pecahan botol kaca, bohlam, jarum, atau baterai bekas demi keselamatan petugas.</span>
+                    </div>
+                  </li>
+                </ul>
+              </article>
+            </div>
+
+            <div class="prep-strip">
+              <div class="prep-step">
+                <span class="prep-num tabular">1</span>
+                <div>
+                  <strong>Kosongkan sisa cairan</strong>
+                  <p>Tuang habis air dari botol plastik sebelum dimasukkan tas.</p>
+                </div>
+              </div>
+              <div class="prep-step">
+                <span class="prep-num tabular">2</span>
+                <div>
+                  <strong>Lipat kardus pipih</strong>
+                  <p>Kardus yang dilipat mempercepat penimbangan di pos.</p>
+                </div>
+              </div>
+              <div class="prep-step">
+                <span class="prep-num tabular">3</span>
+                <div>
+                  <strong>Pisahkan per kategori</strong>
+                  <p>Karena tarif poin kardus, kertas, dan plastik berbeda per kg.</p>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <!-- TAB 5: MISI & KLASEMEN FAKULTAS -->
+          <section class="view-panel" id="view-misi" aria-labelledby="heading-misi">
+            <div class="view-header">
+              <div>
+                <h1 id="heading-misi">Misi &amp; Klasemen Fakultas</h1>
+                <p class="view-subtitle">Selesaikan target mingguan untuk bonus poin dan bawa fakultasmu ke puncak klasemen.</p>
+              </div>
+            </div>
+
+            <div class="two-col-layout">
+              <!-- Active Missions -->
+              <section class="panel" aria-labelledby="heading-missions-list">
+                <div class="panel-header">
+                  <div>
+                    <h2 id="heading-missions-list">Misi Aktif Minggu Ini</h2>
+                    <p class="panel-sub">Progress terisi otomatis setiap kali Anda setor atau menukar poin</p>
+                  </div>
+                </div>
+                <div class="missions-list" id="missions-list">
+                  <!-- Populated by app.js -->
+                </div>
+              </section>
+
+              <!-- Faculty Leaderboard -->
+              <section class="panel" aria-labelledby="heading-leaderboard">
+                <div class="panel-header">
+                  <div>
+                    <h2 id="heading-leaderboard">Klasemen Antar Fakultas</h2>
+                    <p class="panel-sub">Total sampah kering terkumpul periode Desember</p>
+                  </div>
+                  <span class="status-tag status-tag--amber" id="leaderboard-total-kg">0 kg</span>
+                </div>
+                <div class="leaderboard-list" id="faculty-leaderboard">
+                  <!-- Populated by app.js -->
+                </div>
+              </section>
+            </div>
+          </section>
+        </div>
+
+        <!-- =====================================================
+             ADMIN / POS TIMBANG MODE VIEW
+             ===================================================== -->
+        <section id="admin-view" class="admin-view is-hidden" aria-labelledby="heading-admin">
+          <div class="view-header">
+            <div>
+              <h1 id="heading-admin">Pos Timbang &amp; Ringkasan Keuangan</h1>
+              <p class="view-subtitle">Input berat aktual dari mahasiswa dan pantau margin kotor penjualan ke pengepul secara real-time.</p>
+            </div>
+            <div class="view-header-actions">
+              <span class="pos-live-pill">
+                <span class="live-dot" aria-hidden="true"></span>
+                Pos Kantin Utama · Aktif
+              </span>
+            </div>
+          </div>
+
+          <!-- Simple Financial Summary (Untung-Rugi) -->
+          <div class="pnl-grid" aria-label="Ringkasan Keuangan Untung-Rugi">
+            <article class="kpi-card">
+              <span class="kpi-label">Total Sampah Terkumpul</span>
+              <strong class="kpi-value tabular" id="admin-total-kg">0,0 kg</strong>
+              <span class="kpi-foot" id="admin-total-tx">0 transaksi timbang</span>
+            </article>
+
+            <article class="kpi-card">
+              <span class="kpi-label">Estimasi Pendapatan Pengepul</span>
+              <strong class="kpi-value tabular" id="admin-total-revenue">Rp0</strong>
+              <span class="kpi-foot">Nilai jual ke agregator/pengepul</span>
+            </article>
+
+            <article class="kpi-card">
+              <span class="kpi-label">Total Nilai Poin Dikeluarkan</span>
+              <strong class="kpi-value tabular" id="admin-total-payout">Rp0</strong>
+              <span class="kpi-foot">Beban poin ke akun mahasiswa</span>
+            </article>
+
+            <article class="kpi-card kpi-card--highlight">
+              <span class="kpi-label">Estimasi Margin Kotor</span>
+              <strong class="kpi-value tabular" id="admin-gross-margin">Rp0</strong>
+              <span class="kpi-foot" id="admin-margin-pct">Margin kotor 0%</span>
+            </article>
+          </div>
+
+          <div class="admin-main-grid">
+            <!-- Left: Form Input Timbangan Manual & Simulasi Timbangan Pintar -->
+            <section class="panel" aria-labelledby="heading-pos-form">
+              <div class="panel-header">
+                <div>
+                  <h2 id="heading-pos-form">Input Timbangan Pos</h2>
+                  <p class="panel-sub">Pilih atau pindai ID mahasiswa lalu masukkan berat aktual.</p>
+                </div>
+                <button type="button" class="btn btn-outline btn-sm" id="btn-sim-scale">
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v18"/><path d="M5 8h14"/><path d="M3 14h4l-2-6-2 6z"/><path d="M17 14h4l-2-6-2 6z"/></svg>
+                  Baca Timbangan Pintar
+                </button>
+              </div>
+
+              <form id="admin-weigh-form" class="stack-form" novalidate>
+                <div class="field-group">
+                  <label for="admin-student-select">ID &amp; Nama Mahasiswa (Scan QR / Pilih)</label>
+                  <select id="admin-student-select" name="studentId" required>
+                    <!-- Populated dynamically including active demo user -->
+                  </select>
+                </div>
+
+                <div class="field-row">
+                  <div class="field-group">
+                    <label for="admin-drop-point">Lokasi Pos</label>
+                    <select id="admin-drop-point" name="dropPoint">
+                      <option value="Pos Kantin Utama">Pos Kantin Utama</option>
+                      <option value="Pos Fotokopi FEB">Pos Fotokopi FEB</option>
+                      <option value="Pos Fakultas Teknik">Pos Fakultas Teknik</option>
+                    </select>
+                  </div>
+                  <div class="field-group">
+                    <label for="admin-category">Kategori Sampah</label>
+                    <select id="admin-category" name="category">
+                      <option value="kardus">Kardus (1.500 poin/kg)</option>
+                      <option value="plastik">Botol Plastik PET (2.000 poin/kg)</option>
+                      <option value="kertas">Kertas HVS Bekas (1.800 poin/kg)</option>
+                    </select>
+                  </div>
+                </div>
+
+                <div class="field-group">
+                  <label for="admin-weight">Berat Aktual Timbangan (kg)</label>
+                  <div class="scale-display-row">
+                    <div class="weight-input-wrap">
+                      <input type="number" id="admin-weight" name="weight" min="0.1" max="100" step="0.1" value="2.0" required>
+                      <span class="input-unit">kg</span>
+                    </div>
+                    <div class="scale-readout tabular" id="admin-scale-readout" aria-live="polite">
+                      <span>Siap</span>
+                      <strong>2,00 kg</strong>
+                    </div>
+                  </div>
+                  <span class="field-error" id="admin-weight-error" role="alert"></span>
+                </div>
+
+                <!-- Live Unit Economics Preview for this transaction -->
+                <div class="tx-preview-box">
+                  <div class="tx-preview-row">
+                    <span>Poin masuk ke mahasiswa</span>
+                    <strong class="tabular" id="admin-preview-points">+3.000 poin (Rp3.000)</strong>
+                  </div>
+                  <div class="tx-preview-row">
+                    <span>Nilai jual ke pengepul</span>
+                    <strong class="tabular" id="admin-preview-rev">Rp4.400</strong>
+                  </div>
+                  <div class="tx-preview-row tx-preview-row--margin">
+                    <span>Margin kotor transaksi ini</span>
+                    <strong class="tabular" id="admin-preview-margin">+Rp1.400</strong>
+                  </div>
+                </div>
+
+                <button type="submit" class="btn btn-primary btn-lg btn-block">
+                  Konfirmasi &amp; Kirim Poin
+                </button>
+              </form>
+            </section>
+
+            <!-- Right: Unit Economics Breakdown + Pos Ledger -->
+            <div class="admin-right-stack">
+              <section class="panel" aria-labelledby="heading-unit-econ">
+                <div class="panel-header">
+                  <div>
+                    <h2 id="heading-unit-econ">Rincian Margin per Kategori</h2>
+                    <p class="panel-sub">Perbandingan tarif poin mahasiswa vs harga jual ke pengepul</p>
+                  </div>
+                </div>
+                <div class="table-wrap">
+                  <table class="data-table">
+                    <thead>
+                      <tr>
+                        <th>Kategori</th>
+                        <th class="num">Berat</th>
+                        <th class="num">Poin/kg</th>
+                        <th class="num">Pengepul/kg</th>
+                        <th class="num">Margin</th>
+                      </tr>
+                    </thead>
+                    <tbody id="admin-category-tbody">
+                      <!-- Populated by app.js -->
+                    </tbody>
+                  </table>
+                </div>
+              </section>
+
+              <section class="panel" aria-labelledby="heading-pos-log">
+                <div class="panel-header">
+                  <div>
+                    <h2 id="heading-pos-log">Log Transaksi Pos Terbaru</h2>
+                    <p class="panel-sub">Otomatis tersinkronisasi dengan saldo mahasiswa</p>
+                  </div>
+                </div>
+                <div class="table-wrap">
+                  <table class="data-table">
+                    <thead>
+                      <tr>
+                        <th>Waktu &amp; Mahasiswa</th>
+                        <th>Item</th>
+                        <th class="num">Berat</th>
+                        <th class="num">Poin</th>
+                        <th class="num">Margin</th>
+                      </tr>
+                    </thead>
+                    <tbody id="admin-log-tbody">
+                      <!-- Populated by app.js -->
+                    </tbody>
+                  </table>
+                </div>
+              </section>
+            </div>
+          </div>
+        </section>
+
+      </main>
+    </div>
+
+    <!-- Bottom Tab Navigation (Mobile Only, Student Mode) -->
+    <nav class="mobile-nav" id="mobile-nav" aria-label="Navigasi Bawah">
+      <button type="button" class="mobile-nav-item is-active" data-tab="beranda">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 9.5L12 3l9 6.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1V9.5z"/></svg>
+        <span>Beranda</span>
+      </button>
+      <button type="button" class="mobile-nav-item" data-tab="setor">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/><polyline points="3.27 6.96 12 12.01 20.73 6.96"/><line x1="12" y1="22.08" x2="12" y2="12"/></svg>
+        <span>Setor</span>
+      </button>
+      <button type="button" class="mobile-nav-item" data-tab="tukar">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 12v8a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2v-8"/><rect x="2" y="7" width="20" height="5" rx="1"/><line x1="12" y1="22" x2="12" y2="7"/></svg>
+        <span>Tukar</span>
+      </button>
+      <button type="button" class="mobile-nav-item" data-tab="panduan">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>
+        <span>Pilah</span>
+      </button>
+      <button type="button" class="mobile-nav-item" data-tab="misi">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6"/><path d="M18 9h1.5a2.5 2.5 0 0 0 0-5H18"/><path d="M4 22h16"/><path d="M18 2H6v7a6 6 0 0 0 12 0V2Z"/></svg>
+        <span>Misi</span>
+      </button>
+    </nav>
+
+    <!-- Footer with Reset Data Demo (Admin Only) -->
+    <footer class="app-footer">
+      <div class="app-footer-inner">
+        <span>SetorPoin · Ekosistem Kampus (Database SQLite aktif)</span>
+        <button type="button" class="btn-reset-demo is-hidden" id="btn-reset-demo">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="1 4 1 10 7 10"/><path d="M3.51 15a9 9 0 1 0 2.13-9.36L1 10"/></svg>
+          Reset Data Demo
+        </button>
+      </div>
+    </footer>
+  </div>
+
+  <!-- =========================================================
+       MODALS & OVERLAYS
+       ========================================================= -->
+
+  <!-- Modal 1: Enlarged Personal QR Code -->
+  <div class="modal-backdrop is-hidden" id="qr-modal" role="dialog" aria-modal="true" aria-labelledby="qr-modal-title">
+    <div class="modal-card modal-card--sm">
+      <div class="modal-header">
+        <h2 id="qr-modal-title">QR Code Setor Mahasiswa</h2>
+        <button type="button" class="modal-close" data-close-modal="qr-modal" aria-label="Tutup modal">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+        </button>
+      </div>
+
+      <div class="qr-modal-body">
+        <div class="qr-stage" id="modal-qr-large"></div>
+        <div class="qr-identity">
+          <span class="qr-id-pill tabular" id="modal-qr-id">SP-2026-0842</span>
+          <strong id="modal-qr-name">Nadia Putri</strong>
+          <span id="modal-qr-meta">Fakultas Ekonomi &amp; Bisnis · Siap Dipindai Petugas Pos</span>
+        </div>
+      </div>
+
+      <div class="qr-modal-footer">
+        <button type="button" class="btn btn-amber btn-block" id="btn-modal-sim-demo">
+          Simulasi Timbang 2 kg Kardus (Demo)
+        </button>
+        <button type="button" class="btn btn-ghost btn-block" data-close-modal="qr-modal">
+          Tutup
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal 2: Weighing Animation Overlay -->
+  <div class="modal-backdrop is-hidden" id="weighing-modal" role="status" aria-live="polite">
+    <div class="modal-card modal-card--sm weighing-card">
+      <div class="weighing-visual">
+        <div class="weighing-ring"></div>
+        <svg class="weighing-icon" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v18"/><path d="M5 8h14"/><path d="M3 14h4l-2-6-2 6z"/><path d="M17 14h4l-2-6-2 6z"/></svg>
+      </div>
+      <h2 id="weighing-status-title">Menimbang di Pos...</h2>
+      <p id="weighing-status-sub">Pos Kantin Utama · Kategori Kardus</p>
+      <div class="weighing-counter tabular" id="weighing-counter">0,00 kg</div>
+      <div class="weighing-progress-track">
+        <div class="weighing-progress-bar" id="weighing-progress-bar"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal 3: Digital Voucher Pop-up -->
+  <div class="modal-backdrop is-hidden" id="voucher-modal" role="dialog" aria-modal="true" aria-labelledby="voucher-modal-title">
+    <div class="modal-card modal-card--sm voucher-modal-card">
+      <div class="modal-header">
+        <h2 id="voucher-modal-title">Voucher Digital Siap Pakai</h2>
+        <button type="button" class="modal-close" data-close-modal="voucher-modal" aria-label="Tutup modal">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+        </button>
+      </div>
+
+      <div class="voucher-ticket">
+        <div class="voucher-ticket-top">
+          <span class="voucher-cat-tag" id="voucher-modal-category">Kantin Kampus</span>
+          <strong class="voucher-title" id="voucher-modal-name">Voucher Makan Rp5.000</strong>
+          <p class="voucher-merchant" id="voucher-modal-merchant">Berlaku di seluruh tenant Kantin Utama</p>
+        </div>
+
+        <div class="voucher-perforation" aria-hidden="true"></div>
+
+        <div class="voucher-ticket-bottom">
+          <span class="voucher-code-label">Kode Voucher Kasir</span>
+          <div class="voucher-code-box">
+            <code id="voucher-modal-code">SP-KNT-8492</code>
+          </div>
+          <div class="voucher-barcode" id="voucher-modal-barcode" aria-hidden="true"></div>
+          <div class="voucher-meta-row">
+            <span id="voucher-modal-cost">Ditukar dengan 5.000 poin</span>
+            <span id="voucher-modal-expiry">Berlaku s/d 30 hari</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="voucher-modal-actions">
+        <button type="button" class="btn btn-primary btn-block" id="btn-copy-voucher">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+          Salin Kode Voucher
+        </button>
+        <button type="button" class="btn btn-outline btn-block" id="btn-show-cashier">
+          Tunjukkan ke Kasir (Mode Layar Terang)
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Notification Container -->
+  <div id="toast-container" class="toast-container" aria-live="polite" aria-atomic="true"></div>
+
+  <script src="app.js"></script>
+</body>
+</html>

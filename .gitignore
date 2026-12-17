@@ -1,0 +1,14 @@
+# SQLite database files (dibuat otomatis & di-seed saat npm start)
+*.db
+*.db-wal
+*.db-shm
+
+# Dokumen presentasi & panduan lokal
+*.pdf
+*.pptx
+
+# Node / OS / Editor
+node_modules/
+.DS_Store
+Thumbs.db
+.env
